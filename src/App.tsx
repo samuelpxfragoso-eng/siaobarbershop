@@ -13,6 +13,8 @@ import {
 import { useState, useEffect, useRef } from "react";
 
 // Assets
+const NEW_VIDEO_URL = "https://res.cloudinary.com/dbuiqh0ee/video/upload/v1784484311/IMG_5671_hgee5g.mov";
+
 const LOGO_IMAGE = "https://res.cloudinary.com/dbuiqh0ee/image/upload/v1780446381/WhatsApp_Image_2026-01-11_at_10.55.31_AM_1_slz0il.jpg";
 const HERO_BG_VIDEO = "https://res.cloudinary.com/dbuiqh0ee/video/upload/v1780446389/Create_a_twoframe_1080p_202601111008_hzhom0.mp4";
 const ACADEMY_VIDEO = "https://res.cloudinary.com/dbuiqh0ee/video/upload/v1780446379/SnapInsta.to_AQMPXPvh17YFW61JJDTj11oUoJxkl36RAms6egC1XDIv0Zfg084CnNCwiJLY4RoWOBswmz4zS08263HuxudhfIve0geRTkVitHjG9m4_pavls4.mp4";
@@ -162,9 +164,12 @@ const AnimatedLogo = ({ className = "h-14 w-14" }: { className?: string }) => {
       <div className="absolute inset-0 w-[200%] h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-[20deg] translate-x-[-150%] animate-shine pointer-events-none z-20" />
       {/* Reflection glow bottom accent */}
       <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4/5 h-2 bg-amber-500/35 blur-md rounded-full pointer-events-none group-hover:bg-amber-500/50 transition-all duration-500" />
-      <img 
-        src={LOGO_IMAGE} 
-        alt="Sião Logo" 
+      <video 
+        src={HERO_BG_VIDEO}
+        autoPlay 
+        loop 
+        muted 
+        playsInline 
         className="w-full h-full object-cover rounded-full group-hover:scale-110 transition-transform duration-700 select-none"
         referrerPolicy="no-referrer"
       />
@@ -176,9 +181,15 @@ const VideoWithSoundToggle = ({ src, className, overlay }: { src: string, classN
   const [isMuted, setIsMuted] = useState(true);
   return (
      <div className="relative w-full h-full group">
-        <video autoPlay loop muted={isMuted} playsInline className={`w-full h-full object-cover ${className || ''}`} referrerPolicy="no-referrer">
-           <source src={src} type="video/mp4" />
-        </video>
+        <video 
+          autoPlay 
+          loop 
+          muted={isMuted} 
+          playsInline 
+          className={`w-full h-full object-cover ${className || ''}`} 
+          referrerPolicy="no-referrer"
+          src={src}
+        />
         {overlay && isMuted && (
            <div className="absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-300 group-hover:opacity-0">
              <div className="w-20 h-20 rounded-full bg-amber-500 flex items-center justify-center text-neutral-900 shadow-2xl animate-pulse"><Play fill="currentColor" size={30} /></div>
@@ -209,7 +220,7 @@ export default function App() {
     <div className="min-h-screen bg-neutral-950 text-white font-sans overflow-x-hidden">
       
       {/* Sticky Header Container */}
-      <header className="sticky top-0 z-[100] w-full">
+      <header className="w-full">
         {/* Marquee Header */}
         <div className="py-2 bg-amber-500 overflow-hidden whitespace-nowrap relative">
           <div className="flex animate-marquee">
@@ -226,7 +237,7 @@ export default function App() {
         </div>
 
         {/* Navbar */}
-        <nav className="relative bg-[#050505]/80 backdrop-blur-md border-b border-white/5">
+        <nav className="sticky top-0 z-[100] bg-[#050505]/80 backdrop-blur-md border-b border-white/5">
           <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <AnimatedLogo className="h-11 w-11" />
@@ -250,7 +261,7 @@ export default function App() {
       </header>
 
       {/* Hero */}
-      <header className="relative min-h-[90vh] flex flex-col items-center justify-center text-center px-6 pt-20">
+      <section className="relative min-h-[90vh] flex flex-col items-center justify-center text-center px-6 pt-20">
         <div className="absolute inset-x-0 top-0 h-full w-full opacity-60">
            <video autoPlay muted loop playsInline className="w-full h-full object-cover transform scale-110" referrerPolicy="no-referrer"><source src={HERO_BG_VIDEO} type="video/mp4" /></video>
         </div>
@@ -286,7 +297,14 @@ export default function App() {
              <ChevronDown size={20} />
           </div>
         </div>
-      </header>
+      </section>
+
+      {/* Featured Videos */}
+      <section className="grid grid-cols-3 gap-0">
+        <video src="https://res.cloudinary.com/dbuiqh0ee/video/upload/v1784594163/SnapInsta.to_AQMPI7zNjCzfm0FP9y__U4GjcrKm7zTDiXZdJRRHfBstMI43LIJoDFh7dwMDz3rJpw7kMdFxlmgVddj59ABFTk9uGS8siasNyaDTZgY_rbndve.mp4" autoPlay loop muted playsInline className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+        <video src="https://res.cloudinary.com/dbuiqh0ee/video/upload/v1784594160/SnapInsta.to_AQMzLMQdfx50f-x_B5LUh-ewg-2FFkQl88bRV7XK2AEf7BxCPB8Dg8_oZv4ct7-EHzQUyIWSI3sxV0LlNR_HXDIXBflKEmdsb3xb490_smeeuo.mp4" autoPlay loop muted playsInline className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+        <video src="https://res.cloudinary.com/dbuiqh0ee/video/upload/v1784594160/SnapInsta.to_AQPboXncLGAwZiK0AFr6mEBOl3l6hohX5xkgwVMsD3i2OpwWX3vhPDSI2U6hx930CDNQPTjGhnreZMd1X4HymkLg8rudBEU24gZ1MKA_sn4rx7.mp4" autoPlay loop muted playsInline className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+      </section>
 
       {/* Plans Section */}
       <section id="plans" className="py-32 px-6">
@@ -385,6 +403,7 @@ export default function App() {
           <ArrowRight size={12} className="animate-pulse" />
         </div>
       </section>
+
 
       {/* About Section */}
       <section id="about" className="py-32 px-6">
@@ -640,6 +659,7 @@ export default function App() {
         <a href="https://forms.gle/exemplo" target="_blank" rel="noopener noreferrer" className="bg-amber-500 font-black text-xs tracking-widest uppercase px-12 py-5 rounded-2xl text-neutral-900 flex items-center justify-center gap-4 max-w-sm mx-auto hover:bg-white transition-all shadow-xl shadow-amber-500/20 active:scale-95"><Briefcase /> TRABALHE CONOSCO</a>
       </section>
 
+
       {/* Products */}
       <section id="shop" className="py-32 px-6 bg-black relative">
         <div className="max-w-7xl mx-auto text-center mb-20 relative z-10">
@@ -805,11 +825,10 @@ export default function App() {
           
           <div className="mt-16 max-w-5xl mx-auto rounded-[30px] overflow-hidden border border-white/5 shadow-2xl relative group">
             <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent pointer-events-none z-10" />
-            <img 
-              src="https://res.cloudinary.com/dbuiqh0ee/image/upload/v1780446362/Captura_de_tela_2026-03-28_175556_cu7cd3.png" 
-              alt="Estamos Onde Você Precisa" 
+            <VideoWithSoundToggle 
+              src="https://res.cloudinary.com/dbuiqh0ee/video/upload/v1784594164/SnapInsta.to_AQPqHjecllZramebt5qbRKNoWVdHzIS4SDt5qc4dxfX4TO_ItJaD5tB08qL21d1rc9V6hx8XzubfkO8JgZA0S9l435yQXGE74XHvYEY_sjmrli.mp4" 
               className="w-full h-auto object-cover rounded-[30px] group-hover:scale-[1.01] transition-transform duration-700 select-none"
-              referrerPolicy="no-referrer"
+              overlay={true}
             />
           </div>
         </div>

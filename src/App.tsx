@@ -186,6 +186,7 @@ const VideoWithSoundToggle = ({ src, className, overlay }: { src: string, classN
           loop 
           muted={isMuted} 
           playsInline 
+          preload="auto"
           className={`w-full h-full object-cover ${className || ''}`} 
           referrerPolicy="no-referrer"
           src={src}
